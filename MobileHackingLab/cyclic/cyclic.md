@@ -137,11 +137,3 @@ A reverse shell was also attempted. A script was placed at `/sdcard/r` and a fil
 The injected command runs with the permissions of the Cyclic Scanner process. That process holds `MANAGE_EXTERNAL_STORAGE`, so an attacker gets full read and write access to shared storage and can run arbitrary shell commands inside the app's sandbox. The `INTERNET` permission allows exfiltration from the same payload.
 
 The attack requires a file with a crafted name to reach the device, and the victim must have turned on the scanner switch once. After that, the scanner processes the file on its next pass. The app cannot be stopped from its own UI once the service is on.
-
-## Flags
-
-The lab uses no flag string. The proof of exploitation is the `id` output written by the injected command:
-
-    uid=10149(u0_a149) ... context=u:r:untrusted_app_32:s0:c149,c256,c512,c768
-
-This confirms arbitrary code execution in the context of the target application, triggered entirely by a filename placed in shared storage.
